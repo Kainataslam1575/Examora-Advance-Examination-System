@@ -859,4 +859,84 @@ def results_page():
                 "text/csv"
             )
 
+# ---------------- MAIN APPLICATION ROUTING ----------------
+
+if "user_id" not in st.session_state:
+
+    login_page()
+
+else:
+
+    with st.sidebar:
+
+        st.title("🎓 EXAMORA")
+        st.caption("Advanced Examination System")
+
+        st.divider()
+
+        st.write("Logged in as:")
+        st.success(st.session_state.username)
+
+        st.write("Role:", st.session_state.role)
+
+        if st.session_state.role == "admin":
+
+            selected_page = st.radio(
+                "Navigation",
+                [
+                    "Admin Dashboard",
+                    "Examination Management",
+                    "Question Bank",
+                    "Results & Reports"
+                ]
+            )
+
+        else:
+
+            selected_page = st.radio(
+                "Navigation",
+                [
+                    "Student Dashboard",
+                    "My Results"
+                ]
+            )
+
+        st.divider()
+
+        if st.button("Logout", use_container_width=True):
+            logout()
+
+    # Examination in progress
+    if "active_exam" in st.session_state:
+
+        run_exam()
+
+    # Admin pages
+    elif st.session_state.role == "admin":
+
+        if selected_page == "Admin Dashboard":
+            admin_dashboard()
+
+        elif selected_page == "Examination Management":
+            examination_management()
+
+        elif selected_page == "Question Bank":
+            question_bank()
+
+        elif selected_page == "Results & Reports":
+            results_page()
+
+    # Student pages
+    elif st.session_state.role == "student":
+
+        if selected_page == "Student Dashboard":
+            student_dashboard()
+
+        elif selected_page == "My Results":
+            results_page()
+
+    else:
+
+        st.error("Invalid user role. Please contact administrator.")
+    
   
